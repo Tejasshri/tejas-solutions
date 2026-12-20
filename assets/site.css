@@ -93,6 +93,9 @@ header.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45
   .nav a:hover{background:#f2f7ff;color:#1366c4}
 }
 @media(max-width:430px){.btn.navcta{display:none}}
+/* nav CTA: always one line; compact on phones */
+.btn.navcta{white-space:nowrap;flex-shrink:0}
+@media(max-width:600px){.btn.navcta{padding:9px 12px;font-size:12.5px;gap:0}.btn.navcta svg{display:none}}
 
 /* hero */
 .hero{position:relative;background:linear-gradient(160deg,#06173a,#0a2a66);color:#eaf1fc;overflow:hidden}
