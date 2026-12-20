@@ -75,6 +75,11 @@
   }
   var p=new URLSearchParams(location.search).get('p');
   if(p){ [].forEach.call(pr.options,function(o){ if(o.text===p) pr.value=o.text; }); }
+  var ms=document.getElementById('ms'), msL=document.querySelector('label[for="ms"]');
+  function custom(){ var c=pr.value==='Something custom';
+    msL.textContent=c?'Describe your idea':'Anything we should know? (optional)';
+    ms.placeholder=c?'What should it do, who will use it, and by when do you need it?':'e.g. 600 students, 2 branches, want online fee receipts'; }
+  pr.addEventListener('change',custom); custom();
   function msg(){
     return 'Hi Tejas, I\'d like a free demo.\n'+
       'Name: '+document.getElementById('n').value+'\n'+
