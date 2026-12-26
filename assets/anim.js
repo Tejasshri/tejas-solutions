@@ -172,13 +172,13 @@
   });
 })();
 
-/* ===== v3: 3D intro (9 second loop) =====
+/* ===== v3: 3D intro (12 second loop) =====
    Runs even with reduced motion on, by request; the pause button stops it. */
 (function(){
   var el=document.getElementById('intro3d'); if(!el) return;
   var stage=el.querySelector('.i3-stage'), fit=el.querySelector('.i3-fit'), btn=el.querySelector('.i3-btn');
   /* [start ms, scene, laptop screen] */
-  var T=[[0,1,1],[2600,2,1],[3450,2,2],[4300,2,3],[5150,2,4],[6000,3,4]], LEN=9000;
+  var T=[[0,1,1],[2600,2,1],[4100,2,2],[5600,2,3],[7100,2,4],[8600,3,4]], LEN=12000;
   var t=0, last=performance.now(), seen=true, paused=false;
   function show(){ for(var i=T.length-1;i>0&&T[i][0]>t;i--){} el.dataset.s=T[i][1]; el.dataset.app=T[i][2]; }
   setInterval(function(){
