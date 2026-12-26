@@ -406,8 +406,6 @@ header.scrolled .logo .txt small{font-size:9px;margin-top:3px}
 .i3-rig{position:relative;width:420px;height:262px;transform-style:preserve-3d;transition:transform 2.6s cubic-bezier(.2,.7,.2,1);transform:rotateX(7deg) rotateY(-26deg)}
 .i3[data-s="2"] .i3-rig{transform:rotateX(6deg) rotateY(20deg)}
 .i3[data-s="3"] .i3-rig{transform:translateX(-38px) rotateX(7deg) rotateY(-20deg)}
-.i3[data-s="4"] .i3-rig{transform:translateZ(-260px) rotateX(4deg) rotateY(0deg)}
-.i3[data-s="4"] .i3-fit{opacity:0;transition:transform .3s ease-out,opacity .35s}
 .i3-lid{position:absolute;inset:0;border-radius:14px;background:#10192b;padding:10px;box-shadow:0 0 0 2px #51617d}
 .i3-scr{position:relative;height:100%;background:#fff;border-radius:6px;overflow:hidden;color:var(--text)}
 .i3-base{position:absolute;left:-12px;top:262px;width:444px;height:240px;transform-origin:top;transform:rotateX(82deg);border-radius:4px 4px 18px 18px;background:linear-gradient(#66768f,#b4c0d2);box-shadow:0 0 0 2px #51617d}
@@ -419,8 +417,8 @@ header.scrolled .logo .txt small{font-size:9px;margin-top:3px}
 .i3-logo b{font-size:27px;font-weight:800;color:var(--ink)}
 .i3-logo small{font-size:13px;color:var(--mute)}
 .i3 svg path[d^="M8 10h28"]{fill:none;stroke:url(#g4);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70}
-.i3[data-s="1"] .i3-logo,.i3[data-s="2"][data-app="1"] .i3-app:nth-child(2),.i3[data-s="2"][data-app="2"] .i3-app:nth-child(3),.i3[data-s="2"][data-app="3"] .i3-app:nth-child(4),.i3[data-s="2"][data-app="4"] .i3-app:nth-child(5),.i3[data-s="3"] .i3-app:nth-child(5),.i3[data-s="4"] .i3-app:nth-child(5){opacity:1}
-.i3[data-s="1"] .i3-logo path,.i3[data-s="4"] .i3-mark path{animation:i3draw 1.3s ease-out both}
+.i3[data-s="1"] .i3-logo,.i3[data-s="2"][data-app="1"] .i3-app:nth-child(2),.i3[data-s="2"][data-app="2"] .i3-app:nth-child(3),.i3[data-s="2"][data-app="3"] .i3-app:nth-child(4),.i3[data-s="2"][data-app="4"] .i3-app:nth-child(5),.i3[data-s="3"] .i3-app:nth-child(5){opacity:1}
+.i3[data-s="1"] .i3-logo path{animation:i3draw 1.3s ease-out both}
 .i3[data-s="1"] .i3-logo b,.i3[data-s="1"] .i3-logo small{animation:i3up .6s .6s ease-out both}
 @keyframes i3draw{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
 @keyframes i3up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -438,22 +436,14 @@ header.scrolled .logo .txt small{font-size:9px;margin-top:3px}
 .i3-phone div{height:100%;background:#fff;border-radius:15px;padding:18px 9px;font-size:10.5px;line-height:1.4;text-align:center;color:var(--text)}
 .i3-phone b{display:block;font-size:27px;color:var(--brand);margin:6px 0}
 .i3-phone span{display:block;background:var(--soft);border-radius:6px;padding:7px 4px;margin-top:8px}
-.i3-end{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:5px;text-align:center;opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),visibility .6s}
-.i3[data-s="4"] .i3-end{opacity:1;visibility:visible;transform:none}
-.i3-mark{width:74px;height:74px;border-radius:18px;background:#fff;display:grid;place-items:center;margin-bottom:8px}
-.i3-mark svg{width:56px;height:56px}
-.i3-end>b{font-size:28px;line-height:1.2;font-weight:800;color:#fff}
-.i3-end em{font-style:normal;font-size:16px;color:#7cc4fb}
-.i3-end span{font-size:13.5px;color:#c3d3ec}
-.i3-tel{margin:10px 0 6px;padding:10px 22px;border-radius:10px;background:#fff;color:var(--navy);font-size:19px;font-weight:700;white-space:nowrap}
 .i3-foot{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px}
 .i3-cap{display:grid;text-align:center;font-size:15px;font-weight:500;color:#dbe7fa}
 .i3-cap span{grid-area:1/1;opacity:0;transition:opacity .4s}
-.i3[data-s="1"] .i3-cap span:nth-child(1),.i3[data-s="2"] .i3-cap span:nth-child(2),.i3[data-s="3"] .i3-cap span:nth-child(3),.i3[data-s="4"] .i3-cap span:nth-child(4){opacity:1}
+.i3[data-s="1"] .i3-cap span:nth-child(1),.i3[data-s="2"] .i3-cap span:nth-child(2),.i3[data-s="3"] .i3-cap span:nth-child(3){opacity:1}
 .i3-btn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff14;display:grid;place-items:center;cursor:pointer}
 .i3-btn svg{width:16px;height:16px;fill:#fff}
 .i3-btn .pl,.i3.paused .i3-btn .pa{display:none}.i3.paused .i3-btn .pl{display:block}
-@media(max-width:600px){.i3-stage{height:310px}.i3-end>b{font-size:25px}.i3-cap{font-size:14px}}
+@media(max-width:600px){.i3-stage{height:310px}.i3-cap{font-size:14px}}
 .txt p+.feat-list{margin-top:16px}
 @media(min-width:981px){.g4 .card.wide{grid-column:span 2}}
 .i3-cap small{display:block;font-size:12px;font-weight:400;color:#9fb4d4}
@@ -477,8 +467,6 @@ html{scroll-padding-top:76px}.detail,#demo{scroll-margin-top:0}
 .picks a:hover{background:#fff;color:var(--navy)}
 .hero h1 em{display:block;font-size:.78em;line-height:1.25;margin-top:8px}
 .panel>.stats{grid-template-columns:1fr 1fr}.panel>.stats b{white-space:nowrap}
-/* intro end screen: laptop fades out fully first, then the brand appears */
-.i3[data-s="4"] .i3-end{transition-delay:.3s}
 @media(max-width:600px){.hero .wrap{gap:28px}}
 /* bottom strip: never on PC; on phones only while .in is set by anim.js */
 .callbar:not(.in){visibility:hidden}
