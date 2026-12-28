@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Author: Tejas -->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Tejas"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';font-src 'self';img-src 'self';connect-src https://script.google.com https://script.googleusercontent.com;base-uri 'none';form-action 'none'">
+<title>Owner — Tejas Solutions</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=16"><link rel="stylesheet" href="assets/owner.css?v=1">
+</head><body class="own">
+
+<main id="login" class="login" hidden>
+  <form id="loginForm" class="box">
+    <img src="assets/favicon.svg" alt="" width="44" height="44">
+    <h1>Owner login</h1>
+    <p>Make links and see who sent each lead.</p>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" required autocomplete="current-password">
+    <button class="btn main" type="submit">Log in</button>
+    <p class="msg" id="loginMsg" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <div class="bar"><div class="wrap"><img src="assets/favicon.svg" alt="" width="30" height="30"><b>Tejas Solutions</b>
+    <button class="btn" id="refresh" type="button">Refresh</button><button class="btn" id="logout" type="button">Log out</button></div></div>
+  <main class="wrap body">
+    <p class="msg" id="appMsg" role="alert"></p>
+    <section class="box">
+      <h2>Make a link</h2>
+      <form id="addForm" class="add">
+        <div><label for="who">Name of the person or place</label><input id="who" required maxlength="60" placeholder="e.g. Ravi, Instagram, Amit School" autocomplete="off"></div>
+        <div><label for="page">Link opens</label><select id="page"><option value="">Home page</option><option value="products.html">Products page</option><option value="contact.html">Demo form</option></select></div>
+        <button class="btn main" type="submit">Make link</button>
+      </form>
+      <div id="made" class="made" hidden><div><small id="madeWho"></small><b id="madeUrl"></b></div><span class="acts" id="madeActs"></span></div>
+    </section>
+    <section class="tot" id="tot" aria-label="Totals"></section>
+    <section class="box"><h2>Your links</h2><p class="hint">Copy uses the page chosen in "Link opens" above.</p>
+      <table><thead><tr><th>Who</th><th>Opens</th><th>WhatsApp</th><th>Calls</th><th>Demos</th><th>Last demo</th><th></th></tr></thead><tbody id="links"></tbody></table></section>
+    <section class="box"><h2>Latest demo requests</h2>
+      <table><thead><tr><th>Name</th><th>Phone</th><th>Wants to see</th><th>Came from</th><th>Received</th><th>Status</th></tr></thead><tbody id="leads"></tbody></table></section>
+  </main>
+</div>
+<noscript>Please turn on JavaScript to log in.</noscript>
+<script src="assets/owner.js?v=1"></script>
+</body></html>
