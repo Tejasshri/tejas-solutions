@@ -440,7 +440,7 @@ header.scrolled .logo .txt small{font-size:9px;margin-top:3px}
 .i3-btn .pl,.i3.paused .i3-btn .pa{display:none}.i3.paused .i3-btn .pl{display:block}
 @media(max-width:600px){.i3-stage{height:310px}.i3-cap{font-size:14px}}
 .txt p+.feat-list{margin-top:16px}
-@media(min-width:981px){.g4 .card.wide{grid-column:span 2}}
+@media(min-width:981px){.g4 .card.wide{grid-column:span 3}}
 .i3-cap small{display:block;font-size:12px;font-weight:400;color:#9fb4d4}
 /* phones: no empty top strip, stats shown once, smaller intro */
 @media(max-width:600px){.topbar{display:none}.hero .trust{display:none}.hero .wrap{padding-top:44px;padding-bottom:40px;gap:10px}.phero{padding:40px 0}.i3-stage{height:290px}}

@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://tejasshri.github.io/tejas-solutions/contact.html"><meta property="og:image" content="https://tejasshri.github.io/tejas-solutions/assets/share.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/site.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=16">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1366c4"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs></svg>
 
@@ -50,7 +50,7 @@
       <div><label for="ph">Phone / WhatsApp</label><input id="ph" required placeholder="+91 ..." autocomplete="tel" type="tel" inputmode="tel"></div>
     </div>
     <div class="row">
-      <div><label for="pr">I want to see</label><select id="pr"><option>Not sure yet, help me choose</option><option>School ERP</option><option>Lead CRM</option><option>Doctor Appointments</option><option>Live Queue</option><option>WhatsApp Manager</option><option>SEO Pages</option><option>Admissions Pages</option><option>HRMS + Payroll</option><option>Attendance System</option><option>Resume Builder</option><option>Something custom</option></select></div>
+      <div><label for="pr">I want to see</label><select id="pr"><option>Not sure yet, help me choose</option><option>School ERP</option><option>Lead CRM</option><option>Doctor Appointments</option><option>Live Queue</option><option>SEO Pages</option><option>Admissions Pages</option><option>HRMS + Payroll</option><option>Attendance System</option><option>Resume Builder</option><option>Something custom</option></select></div>
       <div><label for="tm">Best time for the demo</label><select id="tm"><option>As soon as possible</option><option>Today</option><option>Tomorrow morning</option><option>Tomorrow evening</option><option>This Saturday</option></select></div>
     </div>
     <div><label for="ms">Anything we should know? (optional)</label><textarea id="ms" rows="4" placeholder="e.g. 600 students, 2 branches, want online fee receipts"></textarea></div>
@@ -77,14 +77,14 @@
     if(!SHEET_URL) return;
     var d=new URLSearchParams({name:document.getElementById('n').value,phone:document.getElementById('ph').value,
       product:pr.value,time:document.getElementById('tm').value,notes:document.getElementById('ms').value,
-      via:via,website:document.getElementById('website').value});
+      via:via,code:window.tsRef?tsRef():'',website:document.getElementById('website').value});
     try{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:d}); }catch(err){}
   }
   var p=new URLSearchParams(location.search).get('p');
   if(p){ [].forEach.call(pr.options,function(o){ if(o.text===p) pr.value=o.text; }); }
   var ms=document.getElementById('ms'), msL=document.querySelector('label[for="ms"]');
   var HINT={'Not sure yet, help me choose':'e.g. what your business does and what takes too much time','School ERP':'e.g. 600 students, 2 branches, want fee receipts','Lead CRM':'e.g. 5 sales people, about 200 leads a month','Doctor Appointments':'e.g. 4 doctors, 1 clinic, want online booking',
-    'Live Queue':'e.g. salon with 3 counters','WhatsApp Manager':'e.g. 4 people replying from one number','SEO Pages':'e.g. your website link and the city you serve','Admissions Pages':'e.g. school name and when admissions open',
+    'Live Queue':'e.g. salon with 3 counters','SEO Pages':'e.g. your website link and the city you serve','Admissions Pages':'e.g. school name and when admissions open',
     'HRMS + Payroll':'e.g. 80 staff, 2 offices, want payslips','Attendance System':'e.g. 50 staff, 3 locations, want face or QR check-in','Resume Builder':'e.g. for 300 students in our college','Something custom':'What should it do, who will use it, and by when do you need it?'};
   function custom(){ msL.textContent=pr.value==='Something custom'?'Describe your idea':'Anything we should know? (optional)'; ms.placeholder=HINT[pr.value]||''; }
   var ph=document.getElementById('ph');
@@ -97,7 +97,8 @@
       'Phone: '+document.getElementById('ph').value+'\n'+
       'Want to see: '+pr.value+'\n'+
       'Best time: '+document.getElementById('tm').value+
-      (document.getElementById('ms').value?'\nNotes: '+document.getElementById('ms').value:'');
+      (document.getElementById('ms').value?'\nNotes: '+document.getElementById('ms').value:'')+
+      (window.tsRef&&tsRef()?'\n(ref: '+tsRef()+')':'');
   }
   f.addEventListener('submit',function(e){ e.preventDefault();
     var b=f.querySelector('button[type=submit]'); if(b.disabled) return; b.disabled=true; setTimeout(function(){ b.disabled=false; },4000);
@@ -138,5 +139,6 @@
   </div>
 </div>
 
-<script defer src="assets/anim.js?v=15"></script>
+<script defer src="assets/track.js?v=17"></script>
+<script defer src="assets/anim.js?v=16"></script>
 </body></html>
