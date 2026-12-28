@@ -29,6 +29,7 @@ input[type=url]{width:100%;height:48px;padding:0 12px;border:1px solid #cbd6e6;b
 .d small{color:#1366c4;font-weight:600;font-size:13px}.d p{font-size:14px;line-height:1.5;margin-top:4px}
 .ac{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .f{grid-column:1/-1}
+pre{font:14px/1.6 Poppins,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;border-radius:10px;padding:12px 14px;margin:8px 0;color:#0f1b2d}pre+.btn{width:100%}
 .apps{display:grid;gap:10px}details{background:#fff;border:1px solid #e3e9f2;border-radius:14px}
 summary{padding:15px 18px;font-weight:600;color:#0f1b2d;cursor:pointer}details ol{padding:0 18px 16px 40px}
 @media(max-width:760px){.days{grid-template-columns:1fr}header h1{font-size:24px}}
@@ -55,8 +56,15 @@ summary{padding:15px 18px;font-weight:600;color:#0f1b2d;cursor:pointer}details o
   <details><summary>Facebook</summary><ol><li>Tap <b>What's on your mind?</b></li><li>Add the <b>Facebook</b> picture or the video.</li><li>Paste the <b>WhatsApp / Facebook caption</b> and tap <b>Post</b>.</li></ol></details>
 </div></section>
 
+<section><h2>4. Get leads from Instagram comments</h2><div class="b"><ol>
+  <li>After posting, add this as the first comment. Press and hold it (swipe left on iPhone) and tap <b>Pin</b>.</li></ol>
+  <pre id="c1"></pre><button class="btn" id="k1" type="button">Copy first comment</button>
+  <ol start="2" style="margin-top:14px"><li>When someone comments DEMO, send them this message. They can tap the link in it. Reply the same day.</li></ol>
+  <pre id="c2"></pre><button class="btn" id="k2" type="button">Copy reply message</button>
+</div></section>
+
 <section><h2>Please remember</h2><div class="b"><ol>
-  <li>Links in an Instagram caption can't be tapped. The link in your profile and on your Story can.</li>
+  <li>Links in an Instagram caption or comment can't be tapped. The link in your profile, on your Story and in a message can.</li>
   <li>The people in the photos are made with AI. Don't call them our customers, and don't cut off the "Made with AI" label.</li>
   <li>If you are paid to post, mark it as a paid partnership.</li>
   <li>If someone asks a question, send them to WhatsApp +91 78954 41429.</li>
@@ -81,7 +89,9 @@ var $=function(i){return document.getElementById(i)},link=SITE;
 
 // Accept only links to our own website, and keep only the page name and the code
 function tidy(v){var m=/^(?:https?:\/\/)?tejasshri\.github\.io\/tejas-solutions\/?((?:products|contact|services|about|index)\.html)?\?(?:.*&)?r=([a-z][a-z0-9]{2,11})(?:[&#].*)?$/i.exec(v.trim());return m?SITE+(m[1]||'')+'?r='+m[2].toLowerCase():''}
-function use(v){var t=tidy(v),m=$('lm');link=t||SITE;try{t?localStorage.setItem(K,t):localStorage.removeItem(K)}catch(e){}
+function chat(){$('c1').textContent='Want a free live demo? Tap the link in our bio, or comment DEMO and we\'ll message you the link.';
+  $('c2').textContent='Hi, thanks for your interest in Tejas Solutions!\n\nBook your free live demo here:\n'+link+'\n\nWhich software would you like to see: School ERP, HRMS, Attendance, Doctor Appointments or Live Queue?'}
+function use(v){var t=tidy(v),m=$('lm');link=t||SITE;chat();try{t?localStorage.setItem(K,t):localStorage.removeItem(K)}catch(e){}
   m.className='n'+(t?' ok':v.trim()?' bad':'');m.textContent=t?'Your link is added to the captions below.':v.trim()?'This is not a Tejas Solutions link with a code. Please check it.':'Without your own link, we can\'t see which leads came from you.'}
 var r=new URLSearchParams(location.search).get('r'),old='';try{old=localStorage.getItem(K)||''}catch(e){}
 $('link').value=(r&&tidy(SITE+'?r='+r))||old;use($('link').value);$('link').oninput=function(){use(this.value)};
@@ -90,11 +100,11 @@ function copy(b,t){var n=b.dataset.n||(b.dataset.n=b.textContent);
   function end(ok){b.textContent=ok?'Copied':'Copy failed';setTimeout(function(){b.textContent=n},1500)}
   function old(){var a=document.createElement('textarea'),ok=false;a.value=t;a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();end(ok)}
   navigator.clipboard?navigator.clipboard.writeText(t).then(function(){end(true)},old):old()}
-function text(d,insta){return d[4]+'\n\nSee it working in a free live demo, then decide.\n\nWhatsApp +91 78954 41429\nWebsite: '+(insta?'link in bio':link)+'\n\n'+d[5]}
-function save(f,t,c){return '<a class="btn m'+(c||'')+'" download href="'+F+f+'">'+t+'</a>'}
-$('cl').onclick=function(){copy(this,link)};
+function text(d,insta){return d[4]+'\n\nSee it working in a free live demo, then decide.'+(insta?'\n\nComment DEMO and we\'ll message you the link.':'')+'\n\nWhatsApp +91 78954 41429\nWebsite: '+(insta?'link in bio':link)+'\n\n'+d[5]}
+function save(f,t,c){return '<a class="btn m'+(c||'')+'" download href="'+F+f+'?v=2">'+t+'</a>'}
+$('cl').onclick=function(){copy(this,link)};['1','2'].forEach(function(n){$('k'+n).onclick=function(){copy(this,$('c'+n).textContent)}});
 D.forEach(function(d,i){var vid=!d[3],a=document.createElement('article');a.className='b d';
-  a.innerHTML='<img loading="lazy" width="112" height="149" alt="" src="'+F+'t-'+d[1]+'.webp"><div><small>Day '+(i+1)+(vid?' · Video':'')+'</small><h3>'+d[0]+'</h3><p>'+d[4].split('\n')[0]+'</p></div><div class="ac">'+
+  a.innerHTML='<img loading="lazy" width="112" height="149" alt="" src="'+F+'t-'+d[1]+'.webp?v=2"><div><small>Day '+(i+1)+(vid?' · Video':'')+'</small><h3>'+d[0]+'</h3><p>'+d[4].split('\n')[0]+'</p></div><div class="ac">'+
    (vid?'<a class="btn m f" download href="'+F+d[2]+'">Save video</a>':save(d[2],'Save for Instagram')+save(d[3],'Save for Story / Status')+save(d[3].replace('story','square'),'Save for Facebook',' f'))+
    '<button class="btn" type="button">Copy Instagram caption</button><button class="btn" type="button">Copy WhatsApp / Facebook caption</button></div>';
   var b=a.querySelectorAll('button');b[0].onclick=function(){copy(this,text(d,true))};b[1].onclick=function(){copy(this,text(d,false))};$('days').append(a)});
