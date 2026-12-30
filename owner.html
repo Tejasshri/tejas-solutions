@@ -6,42 +6,67 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';font-src 'self';img-src 'self';connect-src https://script.google.com https://script.googleusercontent.com;base-uri 'none';form-action 'none'">
 <title>Owner — Tejas Solutions</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=16"><link rel="stylesheet" href="assets/owner.css?v=1">
-</head><body class="own">
+<link rel="stylesheet" href="assets/owner.css?v=2">
+</head><body>
 
 <main id="login" class="login" hidden>
-  <form id="loginForm" class="box">
-    <img src="assets/favicon.svg" alt="" width="44" height="44">
+  <form id="loginForm" class="p">
+    <img src="assets/favicon.svg" alt="" width="36" height="36">
     <h1>Owner login</h1>
-    <p>Make links and see who sent each lead.</p>
+    <p class="m">See visitors, leads and links.</p>
     <label for="pw">Password</label>
     <input id="pw" type="password" required autocomplete="current-password">
-    <button class="btn main" type="submit">Log in</button>
+    <button class="b main" type="submit">Log in</button>
     <p class="msg" id="loginMsg" role="alert"></p>
   </form>
 </main>
 
 <div id="app" hidden>
-  <div class="bar"><div class="wrap"><img src="assets/favicon.svg" alt="" width="30" height="30"><b>Tejas Solutions</b>
-    <button class="btn" id="refresh" type="button">Refresh</button><button class="btn" id="logout" type="button">Log out</button></div></div>
-  <main class="wrap body">
+  <nav class="top"><b>Owner</b>
+    <div class="seg" id="tabs"><button data-v="a">Visits</button><button data-v="d">User flow</button><button data-v="b">Pages and clicks</button><button data-v="c">Links and leads</button></div>
+    <div class="seg day" id="days"><button data-d="1">Today</button><button data-d="7">7 days</button><button data-d="30">30 days</button></div>
+    <div class="seg"><button id="refresh" type="button">Refresh</button><button id="logout" type="button">Log out</button></div></nav>
+  <main class="app">
     <p class="msg" id="appMsg" role="alert"></p>
-    <section class="box">
-      <h2>Make a link</h2>
-      <form id="addForm" class="add">
-        <div><label for="who">Name of the person or place</label><input id="who" required maxlength="60" placeholder="e.g. Ravi, Instagram, Amit School" autocomplete="off"></div>
-        <div><label for="page">Link opens</label><select id="page"><option value="">Home page</option><option value="products.html">Products page</option><option value="contact.html">Demo form</option></select></div>
-        <button class="btn main" type="submit">Make link</button>
-      </form>
-      <div id="made" class="made" hidden><div><small id="madeWho"></small><b id="madeUrl"></b></div><span class="acts" id="madeActs"></span></div>
-    </section>
-    <section class="tot" id="tot" aria-label="Totals"></section>
-    <section class="box"><h2>Your links</h2><p class="hint">Copy uses the page chosen in "Link opens" above.</p>
-      <table><thead><tr><th>Who</th><th>Opens</th><th>WhatsApp</th><th>Calls</th><th>Demos</th><th>Last demo</th><th></th></tr></thead><tbody id="links"></tbody></table></section>
-    <section class="box"><h2>Latest demo requests</h2>
-      <table><thead><tr><th>Name</th><th>Phone</th><th>Wants to see</th><th>Came from</th><th>Received</th><th>Status</th></tr></thead><tbody id="leads"></tbody></table></section>
+    <section class="p k" id="k" aria-label="Totals"></section>
+    <p class="p none" id="empty" hidden></p>
+
+    <div class="g" id="a">
+      <section class="p" id="vis"><h2>Visits <span id="vc"></span></h2><div class="sc"><table><thead><tr><th>Visitor</th><th>Came from</th><th>Device</th><th class="n">Pages</th><th class="n">Time</th><th>Started</th><th>Left from</th></tr></thead><tbody id="vb"></tbody></table></div></section>
+      <section class="p" id="one"></section>
+      <div class="col">
+        <section class="p"><h2>Busy hours <span>visits</span></h2><div class="bars" id="hr"></div><div class="ax"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div></section>
+        <section class="p"><h2>Came from <span>visits</span></h2><div class="r" id="src"></div></section>
+        <section class="p"><h2>Way to a demo <span>visits</span></h2><div class="r" id="fun"></div></section>
+        <section class="p"><h2>Device <span>visits</span></h2><div class="r" id="dev"></div></section>
+      </div>
+    </div>
+
+    <div class="g" id="d" hidden>
+      <section class="p full"><h2>How visitors move through the website <span id="mh" class="sl"></span></h2><div id="map"></div><div class="key"><span><i></i>Page or source</span><span><i class="ks"></i>Demo sent</span><span><i class="kl"></i>Left the website</span><span>Faint line: under 4% of visits</span><button id="mv" type="button">Stop movement</button></div></section>
+      <section class="p full"><h2>Most common journeys <span>same data as the map</span></h2><div class="wide"><table><thead><tr><th>Journey</th><th class="n">Visits</th><th class="n">Share</th><th class="n">Average time</th><th class="n">Demos sent</th></tr></thead><tbody id="jb"></tbody></table></div></section>
+      <section class="p"><h2>Visits by day <span id="dm"></span></h2><div id="dy"></div><div class="ax" id="dx"></div></section>
+      <section class="p"><h2>Busiest days and hours <span>last 30 days, darker = more visits</span></h2><div id="ht"></div></section>
+    </div>
+
+    <div class="g two" id="b" hidden>
+      <section class="p"><h2>Pages <span>most opened first</span></h2><div class="wide"><table><thead><tr><th>Page</th><th class="n">Opens</th><th class="n">Average time</th><th class="n">Scrolled</th><th class="n">Left here</th></tr></thead><tbody id="pb"></tbody></table></div></section>
+      <section class="p"><h2>Clicks <span>most clicked first</span></h2><div class="wide"><table><thead><tr><th>What they clicked</th><th>On page</th><th class="n">Clicks</th></tr></thead><tbody id="cb"></tbody></table></div></section>
+    </div>
+
+    <div class="g" id="c" hidden>
+      <section class="p full"><h2>Make a link <span>only a code shows in the link, not the name</span></h2>
+        <form id="addForm" class="add"><div><label for="who">Name of the person or place</label><input id="who" required maxlength="60" placeholder="e.g. Ravi, Instagram, Amit School" autocomplete="off"></div>
+          <div><label for="page">Link opens</label><select id="page"><option value="">Home page</option><option value="demo/">Demo page</option><option value="products.html">Products page</option><option value="contact.html">Contact page</option><option value="new/">New home page</option></select></div>
+          <button class="b main" type="submit">Make link</button></form>
+        <div id="made" class="made" hidden><div><span class="m" id="madeWho"></span><b id="madeUrl"></b></div><span class="acts" id="madeActs"></span></div></section>
+      <section class="p full"><h2>Demo requests <span>latest 50, all dates</span></h2><div class="wide"><table class="cards"><thead><tr><th>Name</th><th>Phone</th><th>Wants to see</th><th>Came from</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody id="leads"></tbody></table></div></section>
+      <section class="p full"><h2>Your links <span>totals for all dates</span></h2><div class="wide"><table class="cards"><thead><tr><th>Who</th><th class="n">Opens</th><th class="n">WhatsApp</th><th class="n">Calls</th><th class="n">Demos</th><th>Last demo</th><th></th></tr></thead><tbody id="links"></tbody></table></div></section>
+    </div>
+    <p class="m foot">Your own visits are not counted in this browser. Visit details are kept for 90 days in your Google Sheet; this page shows the last 30. <span id="upd"></span></p>
   </main>
 </div>
+<div id="tip" role="status" hidden></div>
 <noscript>Please turn on JavaScript to log in.</noscript>
-<script src="assets/owner.js?v=1"></script>
+<script src="assets/owner.js?v=2"></script>
 </body></html>

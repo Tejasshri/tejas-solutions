@@ -40,8 +40,8 @@ h2{color:var(--ink);font-size:32px;margin-bottom:10px}label{display:block;color:
 <input class="hp" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="btn">Book my demo</button><p class="s">WhatsApp opens with your details. Press send there to confirm. We use your details only to arrange the demo.</p></form>
 <div id="ok" hidden><h2 tabindex="-1">One last step: press send in WhatsApp</h2><p>Your details are already written in the message. We will reply to fix the time.</p><p>WhatsApp didn't open? <a class="tl" id="again" target="_blank" rel="noopener">Open it again</a></p><p>Wrong details? <a class="tl" id="edit" href="#df">Change them</a></p></div>
-<p class="ct">Rather talk now? <a href="tel:+917895441429">+91 78954 41429</a><br>Monday to Saturday, 10 am to 7 pm</p></section></main>
-<script src="../assets/track.js?v=17"></script>
+<p class="ct">Rather talk now? <a href="tel:+917895441429">+91 78954 41429</a><br>Monday to Saturday, 10 am to 7 pm<br><a href="../privacy.html">Privacy</a></p></section></main>
+<script src="../assets/track.js?v=18"></script>
 <script>
 (function(){
 var SHEET_URL='https://script.google.com/macros/s/AKfycbyaeHLuYudSPXVA6M4yWdb81AxLO0i7OxbDITU-N8817cKELl7jbOqbJ9ohOaHvpZ5w2w/exec';
@@ -58,7 +58,7 @@ var q=(new URLSearchParams(location.search).get('p')||'').toLowerCase();if(P[q])
 function phone(){var d=ph.value.replace(/\D/g,'');ph.setCustomValidity(d.length>=10&&d.length<=15?'':'Please enter a phone number with at least 10 digits.')}ph.oninput=phone;phone();
 f.onsubmit=function(e){e.preventDefault();var c=window.tsRef?tsRef():'',v=function(i){return $(i).value.trim()};
 var d=new URLSearchParams({name:v('n'),phone:v('ph'),product:pr.value,time:$('tm').value,notes:v('ms'),via:'Demo page',code:c,website:$('website').value});
-if(live&&d.toString()!==sent){try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:d}).catch(function(){})}catch(x){}}sent=d.toString();
+var one=d.toString();d.append('visit',window.tsVisit?tsVisit():'');if(live&&one!==sent){try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:d}).catch(function(){})}catch(x){}}sent=one;
 var u='https://wa.me/917895441429?text='+encodeURIComponent("Hi Tejas, I'd like a free demo.\nName: "+v('n')+'\nPhone: '+v('ph')+'\nWant to see: '+pr.value+'\nBest time: '+$('tm').value+(v('ms')?'\nNotes: '+v('ms'):'')+(c?'\n(ref: '+c+')':''));
 $('again').href=u;f.hidden=true;$('ok').hidden=false;$('ok').firstChild.focus();window.open(u,'_blank','noopener')};
 $('edit').onclick=function(e){e.preventDefault();$('ok').hidden=true;f.hidden=false;$('n').focus()};
