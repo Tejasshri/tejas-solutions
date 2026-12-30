@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Author: Tejas -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="Tejas"><meta name="theme-color" content="#15181c">
+<title>One working day | Tejas Solutions</title>
+<meta name="robots" content="noindex"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><meta property="og:title" content="One working day | Tejas Solutions"><meta property="og:description" content="Follow five products through one ordinary day, from 9:04 to 18:00."><meta property="og:image" content="https://tejasshri.github.io/tejas-solutions/assets/share.png"><meta property="og:url" content="https://tejasshri.github.io/tejas-solutions/one-working-day/">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo.woff2)}
+:root{--bg:#15181c;--up:#1e2227;--line:#343a42;--txt:#b4bcc6;--hi:#f3f5f7;--sky:#8cc4ff}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.6 Archivo,"Segoe UI",sans-serif;color:var(--txt);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.w{max-width:1320px;margin:auto;padding:0 32px}
+h1,h2,h3,.ck{color:var(--hi);font-stretch:118%;font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(38px,6.1vw,88px);line-height:1;letter-spacing:-.035em;font-weight:650}h2{font-size:clamp(29px,3.7vw,50px)}h3{font-size:22px;letter-spacing:-.01em;line-height:1.25}
+.lead{font-size:20px;max-width:50ch;line-height:1.5;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;background:var(--hi);color:#15181c;font-weight:600;border-radius:4px;transition:background .15s}.btn:hover{background:#cfe6ff}.btn.q{background:none;color:var(--hi);box-shadow:inset 0 0 0 1px #59616c}.btn.q:hover{background:var(--up)}
+header{position:sticky;top:0;z-index:9;background:#15181c;border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;gap:32px;height:66px}
+.lg{display:flex;align-items:center;gap:10px;color:var(--hi);font-weight:650;font-stretch:112%;margin-right:auto}.lg svg{width:28px}nav{display:flex;gap:28px;font-size:16px}nav a:hover{color:#fff}header .btn{min-height:40px;padding:0 16px;font-size:15px}
+.hero{padding:92px 0 0;overflow:hidden}.hero .t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 60px;align-items:end;margin-top:34px}.ac{display:flex;gap:10px;flex-wrap:wrap}
+.wall{margin-top:72px;display:grid;grid-template-columns:1.25fr .36fr 1fr;gap:18px;height:440px;overflow:hidden;padding:0 32px}.wall>*{min-width:0}.wall .c{display:grid;gap:18px;align-content:start}.wall img{border-radius:8px;width:100%;outline:1px solid #3d444d}.wall .c:nth-child(2){margin-top:48px}.wall .c:nth-child(3){margin-top:-24px}
+.day{border-top:1px solid var(--line);padding-top:110px}.day .in{max-width:760px;margin-bottom:30px}.day .in p{margin-top:18px}
+.g{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:72px}.st{padding:16vh 0}.st+.st{border-top:1px solid var(--line)}
+.ck{display:block;font-size:clamp(56px,6.4vw,92px);font-weight:500;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;color:#69727d;transition:color .35s}.st.on .ck{color:var(--hi)}.st h3{margin:22px 0 10px;font-size:25px}.st small{display:block;margin-top:18px;font-size:16px;color:var(--sky)}.st .mob{display:none}
+.stage{position:sticky;top:104px;height:calc(100vh - 140px);min-height:480px;max-height:760px}.stage div{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transition:opacity .45s}.stage div.on{opacity:1}
+.stage .d{width:100%;border-radius:10px;box-shadow:0 30px 80px #0009}.stage .z{position:absolute;right:-6px;bottom:6%;width:66%;border-radius:8px;box-shadow:0 0 0 6px #15181c,0 0 0 7px #59616c,0 24px 60px #000b}.stage .z.n{width:37%}.stage .d{outline:1px solid #343a42}
+.stage .m{position:absolute;right:-6px;bottom:0;width:23%;border-radius:22px;border:5px solid #000;box-shadow:0 0 0 1px #4a525c,0 24px 60px #000b}
+.sec{padding:130px 0;border-top:1px solid var(--line)}
+.num{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.num div{padding:0 36px;border-left:1px solid var(--line)}.num div:first-child{padding-left:0;border:0}.num b{display:block;color:var(--hi);font-size:clamp(46px,6vw,84px);font-stretch:112%;font-weight:550;letter-spacing:-.045em;line-height:1}.num p{margin-top:16px;max-width:27ch}
+.lite{background:#e9ecef;color:#454d57;border:0}.lite h2,.lite h3{color:#15181c}.lite .btn{background:#15181c;color:#fff}.lite .btn:hover{background:#2f3740}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;margin-top:60px;list-style:none;padding:0}.steps li{border-top:2px solid #15181c;padding-top:18px}.steps p{margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:80px}.li{list-style:none;padding:0}.li li{padding:17px 0;border-bottom:1px solid var(--line);color:var(--hi);font-size:19px}.li li:first-child{border-top:1px solid var(--line)}
+.end{text-align:left;padding:130px 0 110px}.end h2{font-size:clamp(38px,6.4vw,92px);letter-spacing:-.035em;line-height:1;max-width:13ch;margin-bottom:36px}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:16px}footer .w{display:flex;gap:10px 32px;flex-wrap:wrap}
+@media(max-width:900px){.w{padding:0 18px}nav{display:none}.hero{padding-top:52px}.hero .t{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:1fr .42fr;height:300px;padding:0 18px;margin-top:44px;gap:10px}.wall .c{gap:10px}.wall .c:nth-child(3){display:none}.wall .c:nth-child(2){margin-top:24px}
+.day{padding-top:72px}.g{grid-template-columns:minmax(0,1fr)}.stage{display:none}.st{padding:44px 0}.st .ck{color:var(--hi)}.st .mob{display:block;margin-top:26px}.mob .d{display:none}.mob .z{width:100%;border-radius:8px}.mob div,.mob{overflow:hidden}.mob .m{width:270px;height:390px;object-fit:cover;object-position:top;margin:auto;border:5px solid #000;border-bottom:0;border-radius:24px 24px 0 0;box-shadow:0 0 0 1px #4a525c}
+.sec{padding:78px 0}.num{grid-template-columns:1fr;gap:34px}.num div{padding:0;border:0}.steps{grid-template-columns:1fr;gap:30px;margin-top:36px}.two{grid-template-columns:minmax(0,1fr);gap:34px}.end{padding:84px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.mn{display:none}
+@media(max-width:900px){.mn{display:block;position:static;border:0!important}.mn summary{display:grid!important;place-items:center;width:44px;height:44px;padding:0!important;cursor:pointer;list-style:none}.mn summary::-webkit-details-marker{display:none}.mn summary:after{display:none}.mn div{position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);color:#fff}.mn div a{display:block;padding:15px 18px;font-size:18px}}
+.lg,header .btn{white-space:nowrap;flex:none}@media(max-width:900px){header .w{gap:8px!important}}
+</style></head><body>
+<header><div class="w"><a class="lg" href="../"><svg viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#1366c4"/><path d="M10 13h24M22 13v21M10 13l-2.5 2.5M34 13l2.5 2.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Tejas Solutions</a><nav><a href="#day">Products</a><a href="#work">How we work</a><a href="#custom">Custom software</a></nav><a class="btn" href="../demo/">Book a demo</a><details class="mn"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="#day">Products</a><a href="#work">How we work</a><a href="#custom">Custom software</a></div></details></div></header>
+<main>
+<section class="hero"><div class="w"><h1>Every part of your working day, under control.</h1><div class="t"><p class="lead">We build the software behind schools, clinics, offices and service counters. See it running first, then decide.</p><div class="ac"><a class="btn" href="../demo/">Book a live demo</a><a class="btn q" href="#day">Follow the day</a></div></div></div>
+<div class="wall" aria-hidden="true"><div class="c"><img src="img/school-laptop-1.webp" width="1800" height="1013" alt=""></div><div class="c"><img src="img/hrms-phone-1.webp" width="720" height="1440" alt=""></div><div class="c"><img src="img/queue-counter.webp" width="1800" height="1125" alt=""><img src="img/att-punches.webp" width="1800" height="1125" alt=""></div></div></section>
+
+<section class="day" id="day"><div class="w"><div class="in"><h2>Six moments. Five products. One ordinary day.</h2><p class="lead">These are real screens from our software, filled with sample data.</p></div><div class="g"><div id="steps"></div><div class="stage" id="stage" aria-hidden="true"></div></div></div></section>
+
+<section class="sec"><div class="w num"><div><b>0.1 s</b><p>School ERP page loads, measured in our own tests.</p></div><div><b>96</b><p>Automated checks that run on the School ERP.</p></div><div><b>60–70%</b><p>Faster server responses after we tuned a lead management system.</p></div></div></section>
+
+<section class="sec lite" id="work"><div class="w"><h2 style="max-width:18ch">You never pay for a promise.</h2><ol class="steps"><li><h3>Free demo</h3><p>A live call where you watch the software run and ask anything.</p></li><li><h3>Understand</h3><p>We write down how your team works and what must change.</p></li><li><h3>Fixed quote</h3><p>The full scope and one price, before anything starts.</p></li><li><h3>Weekly builds</h3><p>A working version every week that you can click through.</p></li><li><h3>Testing</h3><p>Daily tasks, unusual cases and every screen size.</p></li><li><h3>Launch and support</h3><p>Go-live, staff training, and a direct line to the developer.</p></li></ol><a class="btn" style="margin-top:52px" href="../demo/">Start with the free demo</a></div></section>
+
+<section class="sec" id="custom" style="border:0"><div class="w two"><div><h2>Your day has a step nobody has built for.</h2><p class="lead" style="margin:22px 0 30px">Tell us about it. We will show you similar work, give you a fixed quote, and give you a working version every week.</p><a class="btn" href="https://wa.me/917895441429?text=Hi%20Tejas%2C%20I%20want%20to%20build%20something%20custom">Describe it on WhatsApp</a></div><ul class="li"><li>Customer and staff portals</li><li>Admin dashboards</li><li>Booking and lead tracking</li><li>Apps that work without internet</li><li>Maps and location tools</li><li>Websites and SEO pages</li></ul></div></section>
+
+<section class="sec end"><div class="w"><h2>See your own day in it.</h2><div class="ac"><a class="btn" href="../demo/">Book a live demo</a><a class="btn q" href="tel:+917895441429">Call +91 78954 41429</a></div></div></section>
+</main><footer><div class="w"><span class="lg">Tejas Solutions</span><span>Hyderabad, India</span><a href="mailto:tejasshrishekhar08@gmail.com">Email us</a><a href="https://wa.me/917895441429">WhatsApp</a></div></footer>
+<script src="../assets/track.js?v=17"></script>
+<script>
+(function(){
+document.querySelectorAll('.mn a').forEach(function(a){a.onclick=function(){a.closest('details').open=false}});
+var D=[
+['09:04','Priya punches in.','Her phone shows it, and so does the office. Nobody signs a register.','HRMS + Payroll','hrms-laptop-1',911,'m','hrms-phone-1',720,1440],
+['09:48','A check-in is flagged.','Sneha checked in from outside the site, so a manager is asked to look.','Attendance','att-punches',1125,'z','flag',1295,303,'flag-m'],
+['11:30','A parent pays ₹8,600.','The accountant picks two months and UPI. The receipt is ready on the same screen.','School ERP','school-laptop-2',1013,'z n','fee-3',796,658],
+['14:05','Token A-42 is two away.','The customer sees it on a phone and comes back on time. The counter stays calm.','Live Queue','queue-counter',1125,'m','queue-phone-token',720,1558],
+['16:30','The next patient is ready.','The doctor sees who is booked, who has arrived and who is next.','Appointments','doc-today',1125,'z','visit',1400,360,'next'],
+['18:00','The owner checks three schools.','Collections, dues and attendance, side by side, before going home.','School ERP','school-laptop-1',1013,'m','school-phone-1',720,1440]];
+var s=document.getElementById('steps'),g=document.getElementById('stage');
+D.forEach(function(d,i){var im='<img class="d" loading="lazy" src="img/'+d[4]+'.webp" width="1800" height="'+d[5]+'" alt="'+d[3]+' screen"><img class="'+d[6]+'" loading="lazy" src="img/'+d[7]+'.webp" width="'+d[8]+'" height="'+d[9]+'" alt="'+d[1]+'">';
+s.insertAdjacentHTML('beforeend','<article class="st"><span class="ck">'+d[0]+'</span><h3>'+d[1]+'</h3><p>'+d[2]+'</p><small>'+d[3]+'</small><div class="mob">'+(d[10]?'<img class="z" loading="lazy" src="img/'+d[10]+'.webp" alt="'+d[1]+'">':im)+'</div></article>');g.insertAdjacentHTML('beforeend','<div>'+im+'</div>')});
+var A=[].slice.call(s.children),B=[].slice.call(g.children);function on(n){A.forEach(function(x,i){x.classList.toggle('on',i===n)});B.forEach(function(x,i){x.classList.toggle('on',i===n)})}on(0);
+var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)on(A.indexOf(x.target))})},{rootMargin:'-45% 0px -50% 0px'});A.forEach(function(x){o.observe(x)});
+})();
+</script></body></html>
