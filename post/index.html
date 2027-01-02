@@ -104,7 +104,7 @@ function text(d,insta){return d[4]+'\n\nSee it working in a free live demo, then
 function save(f,t,c){return '<a class="btn m'+(c||'')+'" download href="'+F+f+'?v=2">'+t+'</a>'}
 $('cl').onclick=function(){copy(this,link)};['1','2'].forEach(function(n){$('k'+n).onclick=function(){copy(this,$('c'+n).textContent)}});
 D.forEach(function(d,i){var vid=!d[3],a=document.createElement('article');a.className='b d';
-  a.innerHTML='<img loading="lazy" width="112" height="149" alt="" src="'+F+'t-'+d[1]+'.webp?v=2"><div><small>Day '+(i+1)+(vid?' · Video':'')+'</small><h3>'+d[0]+'</h3><p>'+d[4].split('\n')[0]+'</p></div><div class="ac">'+
+  a.innerHTML='<img loading="lazy" width="112" height="149" alt="" src="'+F+'t-'+d[1]+'.webp?v=3"><div><small>Day '+(i+1)+(vid?' · Video':'')+'</small><h3>'+d[0]+'</h3><p>'+d[4].split('\n')[0]+'</p></div><div class="ac">'+
    (vid?'<a class="btn m f" download href="'+F+d[2]+'">Save video</a>':save(d[2],'Save for Instagram')+save(d[3],'Save for Story / Status')+save(d[3].replace('story','square'),'Save for Facebook',' f'))+
    '<button class="btn" type="button">Copy Instagram caption</button><button class="btn" type="button">Copy WhatsApp / Facebook caption</button></div>';
   var b=a.querySelectorAll('button');b[0].onclick=function(){copy(this,text(d,true))};b[1].onclick=function(){copy(this,text(d,false))};$('days').append(a)});
