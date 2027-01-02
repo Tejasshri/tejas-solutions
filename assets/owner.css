@@ -11,7 +11,7 @@ b,h1,h2,th{font-weight:500}h1,h2,p,ul,ol{margin:0}button{font:inherit;color:inhe
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--ink);color:#fff;padding:7px 14px}
 .top>b{margin-right:8px}.seg{display:flex;gap:2px}.seg button{border:0;background:none;color:#c9d3df;padding:6px 11px;border-radius:5px}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:500}.day{margin-left:auto}
 .app{padding:10px 14px 14px;display:grid;gap:10px}
-.k{display:grid;grid-template-columns:repeat(7,1fr)}.k div{padding:8px 12px;border-left:1px solid var(--line);color:var(--mute)}.k div:first-child{border:0}.k b{display:block;font-size:19px;line-height:1.3;color:var(--ink)}
+.k{display:grid;grid-template-columns:repeat(9,1fr)}.k div{padding:8px 12px;border-left:1px solid var(--line);color:var(--mute)}.k div:first-child{border:0}.k b{display:block;font-size:19px;line-height:1.3;color:var(--ink)}
 .g{display:grid;gap:10px;grid-template-columns:minmax(0,1.85fr) minmax(0,1.1fr) minmax(0,.95fr)}.g.two{grid-template-columns:1fr 1fr}.col{display:grid;gap:10px;align-content:start;min-width:0}
 .p>h2{font-size:13px;padding:8px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}.p>h2 span{font-weight:400;color:var(--mute)}
 .sc{overflow:auto;height:558px}table{width:100%;border-collapse:collapse}th{position:sticky;top:0;background:#fff;text-align:left;color:var(--mute);font-size:12px;box-shadow:0 1px var(--line)}
@@ -30,7 +30,7 @@ th,td{padding:6px 6px 6px 12px;white-space:nowrap}td{border-top:1px solid #edf0f
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;border-radius:5px;padding:6px 9px;max-width:240px}
 @media(max-width:1100px){.g{grid-template-columns:1fr 1fr}.g>:first-child{grid-column:1/-1}.g>:first-child .sc{height:300px}.g.two>:first-child{grid-column:auto}}
 @media(max-width:760px){.plan,.app{padding-left:10px;padding-right:10px}.flow{grid-template-columns:1fr 1fr;gap:6px}.flow li+li:before{content:none}.g,.g.two,.info{grid-template-columns:minmax(0,1fr)}.info{padding:0 10px 14px}#d{grid-template-columns:minmax(0,1fr)}#ht{gap:1px;padding:10px 8px}#map svg{min-width:1240px}.top>b{display:none}#tabs{width:100%;overflow-x:auto}#tabs button{white-space:nowrap;padding:9px 8px;font-size:12px}.sl:after{content:" Slide it sideways."}
-.top{padding:6px 10px}.seg button{padding:9px 9px}.day{margin-left:0}.k{grid-template-columns:repeat(4,1fr)}.k div{padding:6px 8px;border-left:0;font-size:12px}.k b{font-size:17px}
+.top{padding:6px 10px}.seg button{padding:9px 9px}.day{margin-left:0}.k{grid-template-columns:repeat(3,1fr)}.k div{padding:6px 8px;border-left:0;font-size:12px}.k b{font-size:17px}
 #vis thead{display:none}#vis table,#vis tbody{display:block}#vis tr{display:grid;grid-template-columns:1fr auto auto;border-top:1px solid #edf0f4;padding:5px 0}#vis td{border:0;padding:1px 10px;font-size:13px}#vis td:nth-child(3),#vis td:nth-child(6){color:var(--mute)}
 #vis td:nth-child(1){order:1}#vis td:nth-child(2){order:4}#vis td:nth-child(3){order:2;grid-column:span 2;text-align:right}#vis td:nth-child(4){display:none}#vis td:nth-child(5){order:5}#vis td:nth-child(6){order:6}#vis td:nth-child(7){display:none}
 #vis .sc,.g>:first-child .sc{height:330px;flex:none}.back{display:block;margin:0 12px 10px;border:1px solid var(--line);background:#fff;border-radius:5px;padding:7px 10px}.wide{overflow-x:auto}}

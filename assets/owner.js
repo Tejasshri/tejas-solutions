@@ -37,7 +37,7 @@ function one(v,go){sel=v;[].forEach.call($('vb').children,function(r){r.classNam
  o.append(h,i,u,g,y,b);if(go&&innerWidth<761)o.scrollIntoView()}
 function draw(){var from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-days+1);L=V.filter(function(v){return v.t>=from});
  var st=[].concat.apply([],L.map(function(v){return v.st})),op=st.filter(function(s){return s.k==='o'}),cl=st.filter(function(s){return s.k==='c'}),sent=L.filter(function(v){return v.sent});
- $('k').textContent='';[['Visitors',count(L,function(v){return v.w.id}).length],['New visitors',L.filter(function(v){return v.no===1}).length],['Visits',L.length],['Pages opened',op.length],['Clicks',cl.length],['Average visit',dur(Math.round(L.reduce(function(a,v){return a+v.len},0)/(L.length||1))).replace(' min','m').replace(' sec','s')],['Demo requests',sent.length]].forEach(function(x){var d=el('div');d.append(el('b',x[1]),x[0]);$('k').append(d)});
+ $('k').textContent='';[['Visitors',count(L,function(v){return v.w.id}).length],['New visitors',L.filter(function(v){return v.no===1}).length],['Visits',L.length],['Pages opened',op.length],['Call taps',cl.filter(function(s){return s.a==='call'}).length],['WhatsApp taps',cl.filter(function(s){return s.a==='whatsapp'}).length],['All clicks',cl.length],['Average visit',dur(Math.round(L.reduce(function(a,v){return a+v.len},0)/(L.length||1))).replace(' min','m').replace(' sec','s')],['Demo requests',sent.length]].forEach(function(x){var d=el('div');d.append(el('b',x[1]),x[0]);$('k').append(d)});
  $('vc').textContent=L.length+', newest first';$('vb').textContent='';L.forEach(function(v){var b=el('button',label(v));if(v.sent)b.className='ok';var r=tr('vb',[b,v.src,v.dev,v.pages,dur(v.len).replace(' min','m').replace(' sec','s'),when(v.t),v.last],[3,4]);r._v=v;r.onclick=function(){one(v,1)}});
  var h=new Array(24).fill(0);L.forEach(function(v){h[new Date(v.t).getHours()]++});var mx=Math.max.apply(0,h);$('hr').textContent='';h.forEach(function(n,i){var b=el('i');b.style.height=n/(mx||1)*100+'%';b.title=i+':00 to '+(i+1)+':00, '+n+' visits';$('hr').append(b)});
  rows('src',count(L,function(v){return v.src}));rows('dev',count(L,function(v){return v.dev}));
@@ -96,7 +96,7 @@ function build(d,links){
       if(s[2]==='page'){var o={t:s[0],k:'o',pg:s[3],s:0,sc:0};open[s[1]]=o;v.st.push(o);v.pages++;v.last=s[3]}
       else if(s[2]==='sent'){v.sent=true;v.st.push({t:s[0],k:'s',pg:'',x:'Sent a demo request'+(s[4]?' for '+s[4]:'')})}
       else if(s[2]==='form')v.st.push({t:s[0],k:'f',pg:s[3],x:s[4]});
-      else if(s[2]!=='stay')v.st.push({t:s[0],k:'c',pg:s[3],x:s[2]==='whatsapp'&&!/whatsapp/i.test(s[4])?'WhatsApp: '+s[4]:s[2]==='call'&&!/call/i.test(s[4])?'Call: '+s[4]:s[4]});
+      else if(s[2]!=='stay')v.st.push({t:s[0],k:'c',a:s[2],pg:s[3],x:s[2]==='whatsapp'&&!/whatsapp/i.test(s[4])?'WhatsApp: '+s[4]:s[2]==='call'&&!/call/i.test(s[4])?'Call: '+s[4]:s[4]});
       if(s[2]!=='stay')end=Math.max(end,s[0]);
     });
     r.steps.forEach(function(s){var o=s[2]==='stay'&&open[s[1]];if(o){o.s=Math.max(o.s,s[5]);o.sc=Math.max(o.sc,s[6]);end=Math.max(end,o.t+o.s*1000)}});

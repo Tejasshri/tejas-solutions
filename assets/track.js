@@ -101,11 +101,14 @@
   });
   function label(a){ var i=a.querySelector('img[alt]'); return (a.getAttribute('aria-label')||a.innerText||a.textContent.trim()||(i&&i.alt)||a.title||'Button without text').replace(/\s+/g,' ').trim().slice(0,60); }
 
+  function spot(a){ var s=a.closest('section[id]'); return a.closest('.bar')?'top bar':a.closest('footer')?'bottom of page':a.matches('.wf')?'round button':s?s.id:'page'; }
+
   // WhatsApp links get the code at the end of the message; every button and link press is counted
   document.addEventListener('click',function(e){
     var a=e.target.closest && e.target.closest('a[href],button,summary,[role=button]'), r=read(); if(!a) return;
     var h=a.getAttribute('href')||'', kind=h.indexOf('https://wa.me/')===0?'whatsapp':h.indexOf('tel:')===0?'call':'click';
-    if(++clicks<=60) add(kind,label(a));
+    if(kind!=='click'){ add(kind,label(a)+' · '+spot(a)); flush(); }   // sent at once: the dial pad or WhatsApp is about to open
+    else if(++clicks<=60) add(kind,label(a));
     if(!r) return;
     if(kind==='whatsapp'){
       if(h.indexOf('ref%3A')<0){
